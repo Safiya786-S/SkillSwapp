@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SkillSwap</title>
+    <link rel="stylesheet" href="style1.css">
+</head>
+<body>
+    <nav class="navbar">
+    <h2>SkillSwap</h2>
+
+    <div>
+        <a href="#home">Home</a>
+        <a href="#skills">Popular Skills</a>
+        <a href="#registration">Register</a>
+        <a href="#studentProfiles">Students</a>
+        <a href="#about">About</a>
+        <a href="#feedback">Feedback</a>
+    </div>
+</nav>
+    <section class="hero" id="home">
+
+    <h1>Welcome to SkillSwap!</h1>
+
+    <h2>Learn Together, Grow Together.</h2>
+
+    <p>
+        Share your knowledge, discover new skills,
+        and connect with students who love learning.
+    </p>
+
+    <button type="button" onclick="goToRegistration()">
+        Get Started
+    </button>
+
+</section>
+    <h3>Explore Your Skills</h3>
+    <p>Share your knowledge and discover new skills.</p>
+    <h3 id="skills">Popular Skills</h3>
+    <div class="skills-list">
+
+    <div class="skill-card">
+        <h3>Java Programming</h3>
+        <p>Learn object-oriented programming and coding.</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>Python Programming</h3>
+        <p>Explore programming and problem-solving.</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>Web Development</h3>
+        <p>Learn to create interactive websites.</p>
+    </div>
+
+    <div class="skill-card">
+        <h3>Embedded Systems</h3>
+        <p>Explore microcontrollers and electronics.</p>
+    </div>
+</div>
+    <section class="how-section">
+
+    <h2>How SkillSwap Works</h2>
+    <p class="section-description">
+        Start your learning journey in three simple steps.
+    </p>
+
+    <div class="steps-container">
+
+        <div class="step-card">
+            <h3>01</h3>
+            <h4>Create Your Profile</h4>
+            <p>Register and introduce your skills to other students.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>02</h3>
+            <h4>Share Your Skills</h4>
+            <p>Show others what you know and discover what they offer.</p>
+        </div>
+
+        <div class="step-card">
+            <h3>03</h3>
+            <h4>Exchange Knowledge</h4>
+            <p>Connect with students and learn together.</p>
+        </div>
+
+    </div>
+
+    </section>
+    <h3>Explore More</h3>
+    <p>Want to learn something new?</p>
+    <a href="https://www.google.com">Explore Here</a>
+    <h4>Students Learning Together</h4>
+    <img src="Students.jpg.avif"
+         alt="Students Learning Together"
+         width="300">
+    <section id="about">
+    <h2>About SkillSwap</h2>
+    <p>
+        SkillSwap is a student skill exchange platform
+        that encourages students to share their knowledge
+        and learn new skills from one another.
+    </p>
+    <p>
+        Our goal is to create a collaborative learning
+        environment where every student can be both
+        a teacher and a learner.
+    </p>
+</section>
+   <section class="registration-section" id="registration">
+
+    <h2>Join the SkillSwap Community</h2>
+
+    <p class="section-description">
+        Create your profile and start sharing your knowledge.
+    </p>
+
+    <form id="registrationForm">
+        <label>Student Name:</label>
+        <input type="text" id="name" placeholder="Enter your Name" required>
+        <label>Email:</label>
+        <input type="email" id="email" placeholder="Enter your Email" required>
+        <label>Password:</label>
+<input type="password" id="password"
+       placeholder="Create a password"
+       minlength="6" required>
+        <label>Phone Number:</label>
+        <input type="tel" id="phone" placeholder="Enter your Phone Number" required>
+        <label>Department:</label>
+        <input type="text" id="department" placeholder="Enter your Department" required>
+        <label>Skills You Can Teach:</label>
+        <input type="text" id="teach" placeholder="Enter your Skills" required>
+        <label>Skills You Want to Learn:</label>
+        <input type="text" id="learn" placeholder="Enter Skills You Want to Learn" required>
+        <button type="submit">Register</button>
+    </form>
+    </section>
+    <section class="students-section" id="studentProfiles">
+
+    <h2>Discover Student Profiles</h2>
+
+    <p class="section-description">
+        Find students who can teach the skills you want to learn.
+    </p>
+
+    <div class="search-container">
+        <input type="text" id="searchInput"
+        placeholder="Search by name, department or skill..."
+        onkeyup="searchStudents()">
+
+        <button type="button" onclick="clearSearch()">
+            Clear Search
+        </button>
+    </div>
+
+    <p id="noResult"></p>
+
+    <div id="profile"></div>
+
+</section>
+    <button type="button" onclick="clearSearch()">Clear Search</button>
+    <p id="noResult"></p>
+    <div id="profile"></div>
+    <section id="feedback">
+    <h2>Share Your Feedback</h2>
+    <p>We would love to hear your thoughts about SkillSwap!</p>
+
+    <form id="feedbackForm">
+        <label>Your Name:</label>
+        <input type="text" id="feedbackName" placeholder="Enter your name" required>
+
+        <label>Your Feedback:</label>
+        <textarea id="feedbackText" placeholder="Write your feedback here..." required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+</section>
+
+<script>
+    window.onload = function() {
+    alert("Welcome to SkillSwap! Learn Together, Grow Together.");
+};
+// Get Started Button
+function goToRegistration() {
+    document.getElementById("registration").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+// Display Student Profiles
+function displayProfiles() {
+    let profiles = JSON.parse(localStorage.getItem("students")) || [];
+    let profileArea = document.getElementById("profile");
+    profileArea.innerHTML = "";
+    if (profiles.length === 0) {
+        profileArea.textContent = "No student profiles yet.";
+    }
+    profiles.forEach(function(student, index) {
+        let card = document.createElement("div");
+        card.className = "profile-card";
+       card.innerHTML = `
+    <h3>${student.name}</h3>
+    <p>Email: ${student.email || "Not provided"}</p>
+    <p>Department: ${student.department}</p>
+    <p>Skills I Can Teach: ${student.teach}</p>
+    <p>Skills I Want to Learn: ${student.learn}</p>
+
+    <button type="button" onclick="sendRequest(this)">
+        Send Exchange Request
+    </button>
+
+    <button type="button" onclick="deleteStudent(${index})">
+        Delete Profile
+    </button>
+`;
+        profileArea.appendChild(card);
+    });
+}
+// Registration Form
+document.getElementById("registrationForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    let student = {
+        name: document.getElementById("name").value,
+        department: document.getElementById("department").value,
+        teach: document.getElementById("teach").value,
+        learn: document.getElementById("learn").value,
+    };
+    let profiles = JSON.parse(localStorage.getItem("students")) || [];
+// Check duplicate email
+let email = document.getElementById("email").value.trim().toLowerCase();
+let emailExists = profiles.some(function(existingStudent) {
+    return (existingStudent.email || "").toLowerCase() === email;
+});
+if (emailExists) {
+    alert("This email is already registered! Please use another email.");
+    return;
+}
+// Add email to student details
+student.email = email;
+let confirmRegistration = confirm("Are you sure you want to register?");
+
+if (!confirmRegistration) {
+    return;
+}
+profiles.push(student);
+localStorage.setItem("students", JSON.stringify(profiles));
+    alert("Registration Successful! Welcome to SkillSwap!");
+    this.reset();
+    displayProfiles();
+});
+// Send Exchange Request
+// Send Exchange Request
+function sendRequest(button) {
+
+    button.textContent = "Request Sent!";
+
+    button.disabled = true;
+
+    alert("Exchange request sent successfully!");
+}
+// Delete Student Profile
+function deleteStudent(index) {
+    let confirmDelete = confirm("Are you sure you want to delete this profile?");
+    if (confirmDelete) {
+        let profiles = JSON.parse(localStorage.getItem("students")) || [];
+        profiles.splice(index, 1);
+        localStorage.setItem("students", JSON.stringify(profiles));
+        displayProfiles();
+        alert("Student profile deleted successfully!");
+    }
+}
+// Search Students
+function searchStudents() {
+
+    let search = document.getElementById("searchInput").value.toLowerCase();
+
+    let cards = document.querySelectorAll(".profile-card");
+
+    let found = false;
+
+    cards.forEach(function(card) {
+
+        let details = card.innerText.toLowerCase();
+
+        if (details.includes(search)) {
+
+            card.style.display = "block";
+            found = true;
+
+        } else {
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+    let message = document.getElementById("noResult");
+
+    if (!found) {
+        message.textContent = "No matching students found!";
+    } else {
+        message.textContent = "";
+    }
+}
+// Clear Search
+function clearSearch() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("noResult").textContent = "";
+
+    displayProfiles();
+}
+
+
+// Load Saved Profiles
+displayProfiles();
+function goToTop() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+const feedbackForm = document.getElementById("feedbackForm");
+
+if (feedbackForm) {
+    feedbackForm.addEventListener("submit", function(event) {
+        event.preventDefault();
+
+        alert("Thank you for your valuable feedback!");
+
+        this.reset();
+    });
+}
+
+</script>
+
+<footer class="footer">
+    <h3>SkillSwap</h3>
+    <p>Learn Together, Grow Together.</p>
+    <p>Connecting students through knowledge sharing.</p>
+    <p>&copy; 2026 SkillSwap. All Rights Reserved.</p>
+</footer>
+<button id="topBtn" onclick="goToTop()">↑ Back to Top</button>
+</body>
+</html>
